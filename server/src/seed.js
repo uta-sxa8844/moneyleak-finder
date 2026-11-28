@@ -71,9 +71,10 @@ async function run() {
     });
   };
 
+  // Use the computer's local date so no demo expense lands "tomorrow" in the evening (UTC is ahead of US time).
   const today = new Date();
-  const todayUtc = Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate());
-  const start = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth() - 5, 1));
+  const todayUtc = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+  const start = new Date(Date.UTC(today.getFullYear(), today.getMonth() - 5, 1));
 
   for (let t = start.getTime(); t <= todayUtc; t += 24 * 60 * 60 * 1000) {
     const d = new Date(t);
@@ -109,7 +110,7 @@ async function run() {
   }
 
   // A foreign-currency expense to show the conversion feature (rate stored with the expense)
-  const trip = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth() - 2, 14));
+  const trip = new Date(Date.UTC(today.getFullYear(), today.getMonth() - 2, 14));
   add(trip, 'Food & Dining', 'Dinner in Paris', 42.5 * 1.08, 'Credit card', {
     amount: 42.5,
     currency: 'EUR',
