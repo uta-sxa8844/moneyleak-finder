@@ -5,7 +5,7 @@
 CSCE 3420 – Internet Programming · University of North Texas · Fall 2026
 Student: Sulav Adhikari (individual project, instructor approved) · Instructor: Sayed Khushal Shah
 
-- **Live app:** _add Render URL here after deployment_
+- **Live app:** https://moneyleak-finder.onrender.com
 - **Demo account:** `demo@moneyleak.app` / `Demo1234`
 - **Repository:** https://github.com/uta-sxa8844/moneyleak-finder
 
