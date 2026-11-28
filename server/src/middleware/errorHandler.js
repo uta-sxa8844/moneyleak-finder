@@ -31,7 +31,7 @@ function errorHandler(err, _req, res, _next) {
   }
 
   if (status >= 500) {
-    console.error(err);
+    if (process.env.NODE_ENV !== 'test') console.error(err); // keep test output clean
     if (!(err instanceof ApiError)) message = 'Something went wrong on the server. Please try again.';
   }
 

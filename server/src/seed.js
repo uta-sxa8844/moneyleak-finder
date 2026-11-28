@@ -22,14 +22,16 @@ const rand = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 21474836
 const between = (min, max) => round2(min + rand() * (max - min));
 const pick = (arr) => arr[Math.floor(rand() * arr.length)];
 
+// Realistic budgets: most categories stay under, Food & Dining (the "leak") tends to go over.
 const BUDGETS = {
-  Housing: 650,
+  Housing: 700,
   'Food & Dining': 220,
-  Groceries: 260,
-  Transportation: 120,
-  Subscriptions: 45,
-  Entertainment: 80,
-  Shopping: 120,
+  Groceries: 350,
+  Transportation: 220,
+  Subscriptions: 60,
+  Entertainment: 100,
+  Shopping: 150,
+  Utilities: 140,
 };
 
 async function run() {
